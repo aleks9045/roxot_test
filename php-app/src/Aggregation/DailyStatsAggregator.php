@@ -36,8 +36,16 @@ final class DailyStatsAggregator
             'start_at' => $start->format(DATE_ATOM),
             'end_at' => $end->format(DATE_ATOM),
         ]);
-
         $rows = $select->fetchAll();
+
+        $delete = $this->pdo->prepare(
+            'DELETE FROM daily_stats d WHERE d.stat_date = :start'
+        );
+
+        $delete->execute([
+            'start' => $start->format(DATE_ATOM)
+        ]);
+
         $insert = $this->pdo->prepare(
             'INSERT INTO daily_stats (stat_date, placement_id, impressions, clicks, revenue_cents, updated_at)
              VALUES (:stat_date, :placement_id, :impressions, :clicks, :revenue_cents, now())'
