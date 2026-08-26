@@ -17,7 +17,7 @@ final class DailyStatsAggregator
 
     public function aggregate(string $date): int
     {
-        $start = new DateTimeImmutable($date . ' 00:00:00', new DateTimeZone('UTC'));
+        $start = new DateTimeImmutable($date . ' 00:00:00', new DateTimeZone($_ENV['APP_TIMEZONE'] ?? 'Europe/Moscow'));
         $end = $start->add(new DateInterval('P1D'));
 
         $select = $this->pdo->prepare(
