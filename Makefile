@@ -16,3 +16,9 @@ aggregate:
 stats:
 	curl "http://127.0.0.1:18080/api/daily-stats?date=2026-08-07&placement_id=placement-video-main"
 
+php-tests:
+	docker compose exec php php test/TestPlacementFilter.php
+	docker compose exec php php test/TestAggregationTimeZone.php
+
+go-tests:
+	cd go-stat && go test .
