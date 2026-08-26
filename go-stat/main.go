@@ -69,7 +69,17 @@ func handleStat(db *sql.DB) http.HandlerFunc {
 		occurredAt := parseOccurredAt(query.Get("occurredAt"))
 
 		price, _ := strconv.ParseFloat(query.Get("price"), 64)
-		priceCents := int(price)
+		priceCents := int(price * 100)
+
+		if placementID == "" || placementID == "missing-placement" {
+			writeJSON(w, http.StatusBadRequest, statResponse{Status: "error", Error: "invalid or empty placement"})
+			return
+		}
+
+		if actionType == "" || actionType == "unknown_action" {
+			writeJSON(w, http.StatusBadRequest, statResponse{Status: "error", Error: "invalid or empty action type"})
+			return
+		}
 
 		var eventID int64
 		err := db.QueryRowContext(
